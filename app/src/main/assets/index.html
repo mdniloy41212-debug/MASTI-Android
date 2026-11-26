@@ -18,6 +18,123 @@ button,.nav button{box-shadow:0 5px 15px #0005,inset 0 1px 0 #ffffff25}
 @keyframes mastiFloat{0%,100%{margin-top:0;filter:hue-rotate(0deg)}50%{margin-top:-18px;filter:hue-rotate(25deg)}}
 @keyframes mastiGlow{from{opacity:.65}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+
+/* MASTI LIVE ROYAL 3D THRONE SEATS */
+#roomdetail .seats{
+ display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:18px 9px!important;
+ margin:24px 0!important;
+ align-items:center;
+}
+#roomdetail .throne{
+ position:relative;
+ min-width:0;
+ height:116px;
+ padding:9px 2px 7px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-start;
+ border:2px solid #a66aff;
+ border-radius:25px 25px 15px 15px;
+ background:linear-gradient(145deg,#372078,#111a50 55%,#461080);
+ box-shadow:0 7px 0 #160c35,0 0 12px #843bff, inset 0 0 13px #c18aff66;
+ color:white;
+ text-align:center;
+ cursor:pointer;
+}
+#roomdetail .throne:before{
+ content:"";
+ position:absolute;
+ inset:5px 5px 24px;
+ border:2px solid #d6aaff;
+ border-radius:20px 20px 12px 12px;
+ box-shadow:inset 0 0 12px #b35cff88;
+ pointer-events:none;
+}
+#roomdetail .throne-crown{
+ position:relative;
+ z-index:2;
+ height:23px;
+ margin-top:-21px;
+ font-size:25px;
+ line-height:25px;
+ color:#ffd75e;
+ filter:drop-shadow(0 0 5px #ffbd32);
+}
+#roomdetail .throne-back{
+ position:relative;
+ z-index:1;
+ width:48px;
+ height:48px;
+ margin-top:1px;
+ display:grid;
+ place-items:center;
+ border:3px solid #a9c5ff;
+ border-radius:50%;
+ background:radial-gradient(circle,#754bff,#17135d 70%);
+ box-shadow:0 0 12px #7d58ff,inset 0 0 10px #fff5;
+}
+#roomdetail .throne-avatar{font-size:25px;filter:drop-shadow(0 0 5px #fff)}
+#roomdetail .throne-base{
+ position:relative;
+ z-index:1;
+ width:85%;
+ height:12px;
+ margin-top:2px;
+ border:2px solid #d5aaff;
+ border-radius:8px;
+ background:linear-gradient(90deg,#31136c,#a75aff,#35146f);
+ box-shadow:0 0 10px #a34dff;
+}
+#roomdetail .throne-label{
+ position:relative;
+ z-index:2;
+ width:90%;
+ margin-top:3px;
+ padding:3px 1px;
+ overflow:hidden;
+ border:1px solid #d4aaff;
+ border-radius:12px;
+ background:linear-gradient(90deg,#170b38,#38206e,#170b38);
+ color:#fff;
+ font-size:10px;
+ font-weight:900;
+ text-shadow:0 0 5px #bd7aff;
+}
+#roomdetail .throne.host{
+ border-color:#ffd45a;
+ background:linear-gradient(145deg,#a94b00,#ffcf48 38%,#572000 85%);
+ box-shadow:0 7px 0 #542300,0 0 18px #ffb51b,inset 0 0 15px #fff5;
+}
+#roomdetail .throne.host:before{border-color:#fff0a0;box-shadow:inset 0 0 12px #ffcf55}
+#roomdetail .throne.host .throne-back{
+ border-color:#ffe58a;
+ background:radial-gradient(circle,#ffca46,#8a3200);
+ box-shadow:0 0 15px #ffc52c;
+}
+#roomdetail .throne.host .throne-base{
+ border-color:#ffe28a;
+ background:linear-gradient(90deg,#8b3900,#ffe06a,#8b3900);
+}
+#roomdetail .throne.host .throne-label{
+ border-color:#ffe18a;
+ background:linear-gradient(90deg,#552000,#a74c00,#552000);
+ color:#fff2b3;
+}
+#roomdetail .throne.locked{
+ opacity:.62;
+ filter:saturate(.65);
+}
+#roomdetail .throne:active{transform:scale(.96)}
+@media(max-width:380px){
+ #roomdetail .seats{gap:16px 6px!important}
+ #roomdetail .throne{height:105px}
+ #roomdetail .throne-back{width:42px;height:42px}
+ #roomdetail .throne-label{font-size:9px}
+}
+
 </style></head><body><main class="app"><header class="top"><div><div class="brand">MASTI LIVE</div><div class="tag" data-t="tag">Voice • Chat • Friends</div></div><button class="ghost" id="lang">EN / বাংলা</button></header>
 <section id="home" class="page active"><div class="hero"><div class="eyebrow" data-t="welcome">WELCOME TO MASTI</div><h1 data-t="hero">তোমার আড্ডা, তোমার মানুষ</h1><p data-t="herop">নতুন বন্ধু খুঁজে নাও, ভয়েস রুমে যোগ দাও, গল্প করো।</p><button onclick="showPage('rooms')" data-t="explore">রুম ঘুরে দেখো</button></div><div class="stats"><div class="stat"><b>24</b><span data-t="openrooms">Open rooms</span></div><div class="stat"><b>186</b><span data-t="online">People online</span></div><div class="stat"><b>10</b><span data-t="mics">Mic seats</span></div></div><div class="sectionhead"><h2 data-t="popular">জনপ্রিয় ভয়েস রুম</h2><small data-t="allrooms">সব রুম →</small></div><div id="homeRooms"></div></section>
 <section id="rooms" class="page"><div class="sectionhead"><h2 data-t="discover">রুম খুঁজুন</h2><button onclick="openModal()" data-t="create">+ রুম তৈরি</button></div><div class="chips"><span class="chip active" data-t="all">সব</span><span class="chip" data-t="friends">বন্ধু</span><span class="chip" data-t="music">গান</span><span class="chip" data-t="chat">আড্ডা</span></div><div id="roomList"></div></section>
@@ -28,5 +145,27 @@ button,.nav button{box-shadow:0 5px 15px #0005,inset 0 1px 0 #ffffff25}
 <div class="modal" id="createModal"><div class="modalbox"><h2 data-t="createTitle">নতুন রুম তৈরি করুন</h2><input id="roomName" class="field" placeholder="রুমের নাম"/><select id="roomType" class="field"><option>আড্ডা / Chat</option><option>গান / Music</option><option>বন্ধু / Friends</option></select><button onclick="createRoom()" data-t="createNow">তৈরি করুন</button> <button class="ghost" onclick="closeModal()" data-t="cancel">বাতিল</button><p class="muted" data-t="demoCreate">ডেমো: রুমটি শুধু এই প্রোটোটাইপে দেখা যাবে।</p></div></div>
 <script>
 let lang='bn';const rooms=[['🌙','রাতের আড্ডা','18 জন শুনছে','LIVE'],['🎵','গানের আসর','32 জন শুনছে','LIVE'],['☕','বন্ধুদের চা-চক্র','7 জন শুনছে','LIVE'],['🎮','গেমিং কর্নার','12 জন শুনছে','LIVE']];const en={tag:'Voice • Chat • Friends',welcome:'WELCOME TO MASTI',hero:'Your people, your adda',herop:'Meet new friends, join voice rooms and chat.',explore:'Explore rooms',openrooms:'Open rooms',online:'People online',mics:'Mic seats',popular:'Popular voice rooms',allrooms:'All rooms →',discover:'Discover rooms',create:'+ Create room',all:'All',friends:'Friends',music:'Music',chat:'Chat',back:'Back',listeners:'listeners',micseats:'Microphone seats (10)',locked:'Locked seats are unavailable',speakrequest:'Request to speak',requestdesc:'Ask the host for permission to use a mic.',request:'Request to speak',mute:'Mute',roomchat:'Room chat',inbox:'Inbox',welcomeMsg:'Welcome to MASTI! Your chats will appear here.',inboxnote:'These are sample conversations.',demoaccount:'Demo account',nobleinfo:'1 Diamond = 10 Noble Points',svipinfo:'Monthly recharge: from 10,000 diamonds',settings:'Settings',settingsdesc:'Profile, language, security and privacy',switchlang:'Change language',demoNote:'Prototype version • All data is demo',home:'Home',rooms:'Rooms',profile:'Profile',createTitle:'Create a room',createNow:'Create',cancel:'Cancel',demoCreate:'Demo: this room appears only in this prototype.'};const bn={tag:'ভয়েস • চ্যাট • বন্ধু',welcome:'MASTI-তে স্বাগতম',hero:'তোমার আড্ডা, তোমার মানুষ',herop:'নতুন বন্ধু খুঁজে নাও, ভয়েস রুমে যোগ দাও, গল্প করো।',explore:'রুম ঘুরে দেখো',openrooms:'খোলা রুম',online:'অনলাইনে',mics:'মাইক সিট',popular:'জনপ্রিয় ভয়েস রুম',allrooms:'সব রুম →',discover:'রুম খুঁজুন',create:'+ রুম তৈরি',all:'সব',friends:'বন্ধু',music:'গান',chat:'আড্ডা',back:'ফিরে যান',listeners:'শ্রোতা',micseats:'মাইক্রোফোন সিট (১০)',locked:'লক করা সিটে উঠতে পারবেন না',speakrequest:'কথা বলার অনুরোধ',requestdesc:'মাইকে উঠতে হোস্টের অনুমতি চান।',request:'কথা বলার অনুরোধ',mute:'মিউট',roomchat:'রুম চ্যাট',inbox:'ইনবক্স',welcomeMsg:'MASTI-তে স্বাগতম! এখানে আপনার চ্যাট দেখা যাবে।',inboxnote:'এগুলো নমুনা কথোপকথন।',demoaccount:'ডেমো অ্যাকাউন্ট',nobleinfo:'১ Diamond = ১০ Noble Points',svipinfo:'মাসিক রিচার্জ: ১০,০০০ Diamond থেকে',settings:'সেটিংস',settingsdesc:'প্রোফাইল, ভাষা, নিরাপত্তা ও গোপনীয়তা',switchlang:'ভাষা পরিবর্তন',demoNote:'প্রোটোটাইপ সংস্করণ • সব ডেটা ডেমো',home:'হোম',rooms:'রুম',profile:'প্রোফাইল',createTitle:'নতুন রুম তৈরি করুন',createNow:'তৈরি করুন',cancel:'বাতিল',demoCreate:'ডেমো: রুমটি শুধু এই প্রোটোটাইপে দেখা যাবে।'};
-function roomHTML(r){return `<div class="room" onclick="openRoom('${r[1].replace(/'/g,"\\'")}')"><div class="roomicon">${r[0]}</div><div class="roominfo"><b>${r[1]}</b><small>${r[2]}</small></div><span class="live">${r[3]}</span></div>`}function renderRooms(){document.getElementById('roomList').innerHTML=rooms.map(roomHTML).join('');document.getElementById('homeRooms').innerHTML=rooms.slice(0,3).map(roomHTML).join('')}function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}function openRoom(name){document.getElementById('detailName').textContent=name;showPage('roomdetail')}function openModal(){document.getElementById('createModal').classList.add('show')}function closeModal(){document.getElementById('createModal').classList.remove('show')}function createRoom(){let n=document.getElementById('roomName').value.trim();if(!n){alert(lang==='bn'?'রুমের নাম লিখুন':'Enter a room name');return}rooms.unshift(['✨',n,'0 জন শুনছে','NEW']);renderRooms();closeModal();document.getElementById('roomName').value='';showPage('rooms')}document.getElementById('seats').innerHTML=Array.from({length:10},(_,i)=>`<div class="seat ${i>5?'lock':''}">${i===0?'👑':i===1?'🎙':i===2?'🎙':i>5?'🔒':'＋'}<small>${i===0?'Host':i>5?'Locked':`Seat ${i+1}`}</small></div>`).join('');document.getElementById('lang').onclick=()=>{lang=lang==='bn'?'en':'bn';document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(el=>{let k=el.dataset.t;el.textContent=(lang==='bn'?bn:en)[k]||el.textContent});document.querySelectorAll('.nav button span').forEach(el=>{});};renderRooms();
+function roomHTML(r){return `<div class="room" onclick="openRoom('${r[1].replace(/'/g,"\\'")}')"><div class="roomicon">${r[0]}</div><div class="roominfo"><b>${r[1]}</b><small>${r[2]}</small></div><span class="live">${r[3]}</span></div>`}function renderRooms(){document.getElementById('roomList').innerHTML=rooms.map(roomHTML).join('');document.getElementById('homeRooms').innerHTML=rooms.slice(0,3).map(roomHTML).join('')}function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}function openRoom(name){document.getElementById('detailName').textContent=name;showPage('roomdetail')}function openModal(){document.getElementById('createModal').classList.add('show')}function closeModal(){document.getElementById('createModal').classList.remove('show')}function createRoom(){let n=document.getElementById('roomName').value.trim();if(!n){alert(lang==='bn'?'রুমের নাম লিখুন':'Enter a room name');return}rooms.unshift(['✨',n,'0 জন শুনছে','NEW']);renderRooms();closeModal();document.getElementById('roomName').value='';showPage('rooms')}document.getElementById('seats').innerHTML=Array.from({length:10},(_,i)=>{
+let locked=i>5;
+let host=i===0;
+return `<div class="throne ${host?'host':''} ${locked?'locked':''}" onclick="seatTap(${i},${locked})">
+<div class="throne-crown">${host?'👑':'♛'}</div>
+<div class="throne-back"><div class="throne-avatar">${host?'👑':locked?'🔒':'👤'}</div></div>
+<div class="throne-base"></div>
+<div class="throne-label">${host?'HOST':locked?'LOCKED':`সিট ${i+1}`}</div>
+</div>`;
+}).join('');document.getElementById('lang').onclick=()=>{lang=lang==='bn'?'en':'bn';document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(el=>{let k=el.dataset.t;el.textContent=(lang==='bn'?bn:en)[k]||el.textContent});document.querySelectorAll('.nav button span').forEach(el=>{});};renderRooms();
+
+function seatTap(i,locked){
+ if(locked){
+  alert(lang==='bn'?'এই সিটটি লক করা আছে।':'This seat is locked.');
+  return;
+ }
+ if(i===0){
+  alert('Host seat');
+  return;
+ }
+ alert(lang==='bn'?'সিটে বসার অনুরোধ পাঠানো হয়েছে (ডেমো)।':'Seat request sent (demo).');
+}
+
 </script></body></html>
